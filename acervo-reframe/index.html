@@ -16,6 +16,18 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23100E0B'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='22' text-anchor='middle' fill='%23E8B64B'%3ER%3C/text%3E%3C/svg%3E">
+<!-- Medição (GA4). Só roda no site publicado, não na cópia local. -->
+<script>
+(function(){
+  if(!/(^|\.)canalreframe\.com\.br$/.test(location.hostname)) return;
+  var ID='G-7L4KCXZXV5', s=document.createElement('script');
+  s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID; document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
+  gtag('js',new Date());
+  gtag('set','linker',{domains:['canalreframe.com.br','pay.kiwify.com.br'],accept_incoming:true});
+  gtag('config',ID);
+})();
+</script>
 <style>
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
@@ -680,6 +692,19 @@ section{padding:120px 0;border-top:1px solid var(--linha)}
   })();
 
   document.querySelectorAll('h1 em, .intro, .sub, .exp-apoio, .pd-apoio, .pd-passos p, .dv-perguntas p, .of-chamada p, .of-garantia').forEach(colaEl);
+})();
+</script>
+<script>
+/* Origem da visita (utm) segue até o checkout, e cada clique no botão de compra vira evento. */
+(function(){
+  var CH=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','gclid','gbraid','wbraid','fbclid'], o={}, q=new URLSearchParams(location.search);
+  try{ o=JSON.parse(sessionStorage.getItem('origem')||'{}'); }catch(e){}
+  if(CH.some(function(k){return q.get(k);})){ o={}; CH.forEach(function(k){ if(q.get(k)) o[k]=q.get(k); }); try{ sessionStorage.setItem('origem',JSON.stringify(o)); }catch(e){} }
+  var NOME=['topo','depois das obras','oferta'];
+  document.querySelectorAll('a.btn[href*="pay.kiwify.com.br"]').forEach(function(a,i){
+    var u=new URL(a.href); Object.keys(o).forEach(function(k){ u.searchParams.set(k,o[k]); }); a.href=u.toString();
+    a.addEventListener('click',function(){ if(window.gtag) gtag('event','clique_checkout',{botao:NOME[i]||String(i+1),produto:'Acervo Reframe',transport_type:'beacon'}); });
+  });
 })();
 </script>
 </body>
